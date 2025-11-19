@@ -5,7 +5,9 @@ from workout_api.routers import api_router
 app = FastAPI(title = 'WorkoutApi')
 app.include_router(api_router)
 
-
+@app.get("/", include_in_schema=False) # include_in_schema=False para não aparecer na documentação
+async def redirect_to_docs():
+    return RedirectResponse(url="/docs")
 
 """  
 if __name__ == "main":
